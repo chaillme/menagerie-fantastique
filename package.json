@@ -1,0 +1,9 @@
+{
+  "name": "la-menagerie-fantastique",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/game.test.js",
+    "start": "python3 -m http.server 8000"
+  }
+}

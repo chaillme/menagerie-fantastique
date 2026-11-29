@@ -1,0 +1,11 @@
+# Déploiement Render : site statique, aucun build (modules ES servis tels quels).
+services:
+  - type: web
+    name: menagerie-fantastique
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    headers:
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=604800

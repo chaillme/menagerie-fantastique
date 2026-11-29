@@ -1,0 +1,5 @@
+# Originaux des illustrations : le jeu utilise les copies renommées de assets/
+assets/images/
+node_modules/
+.claude/
+.DS_Store

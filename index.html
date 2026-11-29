@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Ménagerie Fantastique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700;900&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- ============ ACCUEIL ============ -->
+  <section id="screen-home" class="screen active" aria-label="Accueil">
+    <div class="home-wrap">
+      <div class="home-emblem" aria-hidden="true">
+        <img data-fallback="back" alt="">
+      </div>
+      <h1 class="title">La Ménagerie<br>Fantastique</h1>
+      <p class="subtitle">Collectionneurs, la Grande Foire des Merveilles vous attend.</p>
+
+      <div class="parchment home-panel">
+        <div class="field">
+          <span class="field-label">Nombre de participants</span>
+          <div class="segmented" id="player-count" role="radiogroup" aria-label="Nombre de participants">
+            <button type="button" data-n="2">2</button>
+            <button type="button" data-n="3">3</button>
+            <button type="button" data-n="4">4</button>
+            <button type="button" data-n="5">5</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="field-label" id="rounds-label">Nombre de manches</span>
+          <div class="stepper" role="group" aria-labelledby="rounds-label">
+            <button type="button" id="rounds-minus" aria-label="Une manche de moins">−</button>
+            <output id="rounds-value" aria-live="polite">3</output>
+            <button type="button" id="rounds-plus" aria-label="Une manche de plus">+</button>
+            <small class="stepper-hint" id="rounds-hint"></small>
+          </div>
+        </div>
+        <div class="field">
+          <span class="field-label">Mode</span>
+          <div class="segmented" id="mode" role="radiogroup" aria-label="Mode de jeu">
+            <button type="button" data-mode="solo">Solo contre les IA</button>
+            <button type="button" data-mode="hotseat">Hot-seat</button>
+            <button type="button" data-mode="custom">Sur mesure</button>
+          </div>
+        </div>
+        <label class="variant" for="opt-draw">
+          <input type="checkbox" id="opt-draw" role="switch">
+          <span class="switch" aria-hidden="true"></span>
+          <span class="variant-text">
+            <strong>Variante pioche</strong>
+            <small id="opt-draw-hint"></small>
+          </span>
+        </label>
+        <ol class="seats" id="seats"></ol>
+        <div class="home-actions">
+          <button type="button" class="btn btn-ghost" id="btn-rules">Règles</button>
+          <button type="button" class="btn btn-gold" id="btn-start">Ouvrir la Foire</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JEU ============ -->
+  <section id="screen-game" class="screen" aria-label="Partie">
+    <header class="topbar">
+      <div class="brand">La Ménagerie Fantastique</div>
+      <div class="round-info" id="round-info"></div>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="btn-journal" title="Journal" aria-label="Afficher le journal">📜</button>
+        <button type="button" class="icon-btn" id="btn-rules-ingame" title="Règles" aria-label="Règles">📖</button>
+        <button type="button" class="icon-btn" id="btn-mute" title="Son" aria-label="Couper le son">🔊</button>
+        <button type="button" class="menu-btn" id="btn-quit" title="Retour au menu de lancement" aria-label="Retour au menu"><span aria-hidden="true">⌂</span> Menu</button>
+      </div>
+    </header>
+
+    <div class="table">
+      <aside class="players" id="players" aria-label="Collectionneurs"></aside>
+
+      <main class="board">
+        <div class="prompt" id="prompt" aria-live="polite"></div>
+        <div class="piles" id="piles"></div>
+        <div class="menagerie-wrap">
+          <h2 class="zone-title">La Ménagerie</h2>
+          <div class="menagerie" id="menagerie"></div>
+        </div>
+      </main>
+
+      <aside class="journal" id="journal" aria-label="Journal des actions">
+        <h2 class="zone-title">Chronique de la Foire</h2>
+        <ol id="journal-list"></ol>
+      </aside>
+    </div>
+
+    <footer class="hand-zone">
+      <div class="hand-owner" id="hand-owner"></div>
+      <div class="hand" id="hand"></div>
+    </footer>
+  </section>
+
+  <!-- ============ SUPERPOSITIONS ============ -->
+  <div class="overlay" id="overlay-rules" hidden>
+    <article class="grimoire" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+      <button type="button" class="close" data-close aria-label="Fermer">✕</button>
+      <h2 id="rules-title">Le Grimoire des Règles</h2>
+      <p class="lettrine">Chaque année, la Guilde des Mages fixe par décret la valeur des créatures exposées à la Grande Foire des Merveilles. Les collectionneurs rusés publient les Édits qui les arrangent… et capturent les spécimens qui vaudront le plus d'or.</p>
+      <h3>Le matériel</h3>
+      <p>Trente créatures — six Dragons, six Griffons, six Licornes, six Krakens et six Phénix — attendent dans la Ménagerie. Trente Édits fixent leur valeur : pour chaque espèce, des Édits de 0 à 5 pièces d'or.</p>
+      <h3>Une manche</h3>
+      <p>Les Édits sont mélangés puis distribués :</p>
+      <ul>
+        <li><strong>À deux ou trois</strong> : 5 Édits chacun ; les autres forment une <em>pioche</em> face cachée.</li>
+        <li><strong>À quatre</strong> : 7 Édits chacun, deux restent écartés face cachée.</li>
+        <li><strong>À cinq</strong> : 6 Édits chacun.</li>
+      </ul>
+      <p>À votre tour :</p>
+      <ol>
+        <li><strong>Publiez un Édit</strong> : posez obligatoirement une carte de votre main sur la pile de son espèce. L'Édit du dessus fixe la valeur actuelle de l'espèce.</li>
+        <li><strong>Capturez une créature</strong> de votre choix dans la Ménagerie.</li>
+        <li><strong>Piochez un Édit</strong> s'il reste des cartes dans la pioche. Quand elle est épuisée, on continue avec les cartes en main.</li>
+      </ol>
+      <p>Dès que le <em>sixième</em> Édit d'une même espèce est publié, la manche s'arrête aussitôt : son auteur ne capture rien.</p>
+      <h3>La variante pioche</h3>
+      <p>À deux ou trois, distribuer tous les Édits permettrait de deviner la main adverse : la pioche garde le mystère. Elle est proposée par défaut à deux et trois collectionneurs, et peut être choisie à quatre ou cinq sur l'écran d'accueil (5 Édits chacun, rien n'est écarté). Sans elle, on distribue tout : 15 Édits chacun à deux, 10 à trois, et l'on ne pioche jamais.</p>
+      <h3>Le décompte</h3>
+      <p>Chaque créature rapporte la valeur de l'Édit au sommet de la pile de son espèce. Une espèce sans Édit publié ne vaut rien. Les créatures retournent ensuite dans la Ménagerie.</p>
+      <h3>La victoire</h3>
+      <p>On joue le nombre de manches choisi au lancement (trois par défaut), le premier joueur changeant à chaque fois. Le plus riche au terme de la dernière manche reçoit le titre de <strong>Grand Maître de la Ménagerie</strong>.</p>
+      <p class="tip">Conseil de vieux mage : un Édit élevé sur votre espèce favorite, un Édit misérable sur celle de vos rivaux… et méfiez-vous des piles qui atteignent cinq Édits !</p>
+    </article>
+  </div>
+
+  <div class="overlay" id="overlay-pass" hidden>
+    <div class="parchment pass-card" role="dialog" aria-modal="true">
+      <div class="pass-icon" aria-hidden="true">📖</div>
+      <h2>Passe le grimoire à</h2>
+      <p class="pass-name" id="pass-name"></p>
+      <p class="pass-hint">Les autres collectionneurs détournent le regard…</p>
+      <button type="button" class="btn btn-gold" id="btn-pass">Ouvrir mon grimoire</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay-round" hidden>
+    <div class="parchment result-card" role="dialog" aria-modal="true">
+      <h2 id="round-title"></h2>
+      <p class="round-trigger" id="round-trigger"></p>
+      <div class="table-scroll"><table class="score-table" id="round-table"></table></div>
+      <button type="button" class="btn btn-gold" id="btn-next-round"></button>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay-final" hidden>
+    <div class="parchment result-card final-card" role="dialog" aria-modal="true">
+      <p class="final-kicker">La Grande Foire s'achève</p>
+      <h2 id="final-winner"></h2>
+      <p class="final-title" id="final-title"></p>
+      <ol class="ranking" id="ranking"></ol>
+      <div class="home-actions">
+        <button type="button" class="btn btn-ghost" id="btn-replay">Rejouer</button>
+        <button type="button" class="btn btn-gold" id="btn-new-game">Retour au menu</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay-quit" hidden>
+    <div class="parchment pass-card" role="dialog" aria-modal="true">
+      <h2>Retour au menu ?</h2>
+      <p class="pass-hint">La partie en cours sera perdue.</p>
+      <div class="home-actions">
+        <button type="button" class="btn btn-ghost" data-close>Continuer</button>
+        <button type="button" class="btn btn-gold" id="btn-quit-confirm">Retour au menu</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="fx-layer" id="fx" aria-hidden="true"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
