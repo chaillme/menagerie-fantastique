@@ -810,6 +810,20 @@ img { -webkit-user-drag: none; user-select: none; }
   overflow-y: auto;
 }
 .overlay[hidden] { display: none; }
+
+/* Bouton affiché quand le tableau des scores est masqué pour revoir le plateau */
+.results-peek {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 60;
+  height: 44px;
+  padding: 0 20px 0 16px;
+  cursor: pointer;
+}
+.results-peek:hover { transform: translateX(-50%) scale(1.05); }
+.results-peek[hidden] { display: none; }
 .overlay > * { animation: rise 0.5s var(--ease); }
 
 .grimoire {
