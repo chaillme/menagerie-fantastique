@@ -85,6 +85,8 @@ Délai `TIMING.aiDelay` (1 s) entre ses actions.
   cachées pendant les tours des IA. Avec un seul humain, sa main reste visible.
 - Bouton « ⌂ Menu » en haut à droite : retour au menu de lancement (confirmation si une partie est en cours).
   L'écran final propose « Rejouer » (mêmes joueurs, même variante, même nombre de manches) et « Retour au menu ».
+- Tableaux de fin de manche et final : un clic en dehors de la carte (ou Échap) les masque pour revoir le plateau ;
+  un bouton « Revoir les scores » (`#btn-results-peek`, `initResultsPeek` dans ui.js) les rouvre.
 - Main du joueur : clic sur une carte (publie l'Édit), puis clic sur une espèce de la Ménagerie.
 - Les animations attendent leur fin avec un délai de garde (`fly()` dans ui.js), pour qu'un onglet en
   arrière-plan ne bloque jamais la partie.

@@ -555,7 +555,42 @@ export function confetti(count = 160) {
 // --------------------------------------------------------------------------
 
 export function openOverlay(id) { $(`#${id}`).hidden = false; }
-export function closeOverlay(id) { $(`#${id}`).hidden = true; }
+export function closeOverlay(id) {
+  $(`#${id}`).hidden = true;
+  if (id === peekId) hidePeek();
+}
+
+// Tableaux de fin de manche / de partie : un clic en dehors de la carte (ou Échap) les masque
+// pour revoir le plateau ; le bouton « Revoir les scores » les rouvre.
+let peekId = null;
+
+function hidePeek() {
+  peekId = null;
+  $('#btn-results-peek').hidden = true;
+}
+
+function peekAway(id) {
+  const overlay = $(`#${id}`);
+  if (overlay.hidden) return;
+  overlay.hidden = true;
+  peekId = id;
+  $('#btn-results-peek').hidden = false;
+}
+
+export function initResultsPeek() {
+  for (const id of ['overlay-round', 'overlay-final']) {
+    $(`#${id}`).addEventListener('click', (e) => { if (e.target.id === id) peekAway(id); });
+  }
+  $('#btn-results-peek').addEventListener('click', () => {
+    const id = peekId;
+    hidePeek();
+    if (id) openOverlay(id);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    for (const id of ['overlay-round', 'overlay-final']) peekAway(id);
+  });
+}
 
 function waitClick(button) {
   return new Promise((resolve) => button.addEventListener('click', resolve, { once: true }));

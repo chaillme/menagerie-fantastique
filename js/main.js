@@ -299,6 +299,7 @@ function initControls() {
 }
 
 ui.initImages();
+ui.initResultsPeek();
 ui.bindGame({ onCard, onCreature });
 initControls();
 initHome();
